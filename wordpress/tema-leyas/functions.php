@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LEYAS_THEME_VERSION', '1.0.1' );
+define( 'LEYAS_THEME_VERSION', '1.0.2' );
 
 require_once get_template_directory() . '/inc/helpers.php';
 require_once get_template_directory() . '/inc/customizer.php';
@@ -72,3 +72,16 @@ add_filter( 'template_include', function ( $template ) {
 	}
 	return $template;
 }, 9999 );
+
+/*
+ * Os estilos globais do Elementor (kit) mudam fontes e cores de títulos em todo o site.
+ * Nas páginas do tema eles ficam desligados; páginas montadas no Elementor continuam iguais.
+ */
+add_filter( 'body_class', function ( $classes ) {
+	if ( in_array( 'elementor-page', $classes, true ) && ! is_front_page() ) {
+		return $classes;
+	}
+	return array_values( array_filter( $classes, function ( $c ) {
+		return 0 !== strpos( $c, 'elementor-kit-' );
+	} ) );
+}, 99 );
