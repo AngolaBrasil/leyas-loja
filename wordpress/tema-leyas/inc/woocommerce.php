@@ -34,6 +34,8 @@ add_filter( 'woocommerce_output_related_products_args', function ( $args ) {
 	return $args;
 } );
 remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+/* O conteúdo da página "Loja" não aparece no topo da loja (evita restos de construtores de página). */
+remove_action( 'woocommerce_archive_description', 'woocommerce_product_archive_description', 10 );
 
 /* Preço de produto variável: "a partir de R$ X" em vez de faixa. */
 add_filter( 'woocommerce_variable_price_html', function ( $html, $product ) {
