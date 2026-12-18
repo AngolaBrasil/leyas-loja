@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Leyas Complementos
- * Description:       Recursos complementares da loja Leyas Distribuidora: seletor visual de cor e capacidade para produtos variáveis, formulário de orçamento no atacado/contato, cadastro de novidades e botão flutuante de WhatsApp.
- * Version:           1.2.1
+ * Description:       Recursos complementares da loja Leyas Distribuidora: tela "Cadastro Leyas" para cadastrar produtos de forma simples, seletor visual de cor e capacidade para produtos variáveis, formulário de orçamento no atacado/contato, cadastro de novidades e botão flutuante de WhatsApp.
+ * Version:           1.3.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            CONEKTAH | Potencial Bullets
@@ -13,9 +13,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LEYAS_COMP_VERSION', '1.2.1' );
+define( 'LEYAS_COMP_VERSION', '1.3.0' );
 define( 'LEYAS_COMP_URL', plugin_dir_url( __FILE__ ) );
 define( 'LEYAS_COMP_OPT', 'leyas_complementos' );
+
+require_once __DIR__ . '/includes/acesso.php';
+if ( is_admin() ) {
+	require_once __DIR__ . '/includes/cadastro.php';
+}
 
 /* Compatibilidade declarada com HPOS (o plugin não lê/escreve tabelas de pedidos). */
 add_action( 'before_woocommerce_init', function () {
