@@ -1,0 +1,23 @@
+.leyas-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.leyas-swatches{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.leyas-swatch{display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border:2px solid #E3E8EB;border-radius:999px;background:#fff;color:#172B36;font-size:13px;cursor:pointer;line-height:1}
+.leyas-swatch:hover{border-color:#5F707A}
+.leyas-swatch:focus-visible{outline:3px solid #174480;outline-offset:2px}
+.leyas-swatch.is-selected{border-color:#104454;box-shadow:0 0 0 2px #104454 inset}
+.leyas-swatch.is-disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.leyas-swatch__dot{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.2);display:inline-block}
+.leyas-swatch__dot--none{background:repeating-linear-gradient(45deg,#eee 0 4px,#fff 4px 8px)}
+.leyas-hp{position:absolute!important;left:-9999px}
+.leyas-form label{display:block;font-weight:600;font-size:14px;color:#172B36}
+.leyas-form input[type=text],.leyas-form input[type=email],.leyas-form input[type=tel],.leyas-form select,.leyas-form textarea{width:100%;margin-top:4px;padding:10px 12px;border:1px solid #CBD5DA;border-radius:8px;font:inherit}
+.leyas-form__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
+.leyas-form .leyas-consent label,.leyas-form label.leyas-consent{font-weight:400;font-size:13px}
+.leyas-form--inline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px;margin:0 auto}
+.leyas-form--inline input[type=email]{flex:1 1 260px;margin:0}
+.leyas-form--inline .leyas-consent{flex-basis:100%;text-align:center}
+.leyas-btn{background:#F58B24;color:#172B36;border:0;border-radius:8px;padding:12px 22px;font-weight:700;cursor:pointer}
+.leyas-btn:hover{background:#E57A12}
+.leyas-notice{padding:12px 16px;border-radius:8px;margin-bottom:12px}
+.leyas-notice--ok{background:#E8F4DF;color:#2F5F14}.leyas-notice--err{background:#FDECEC;color:#8A1C1C}
+.leyas-wa{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:9999}
+.leyas-swatch--text{padding:10px 16px}
