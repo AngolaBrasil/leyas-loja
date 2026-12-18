@@ -54,9 +54,9 @@ $wc = class_exists( 'WooCommerce' );
 			}
 			?>
 		</div>
-		<div><h4>Pagamento</h4>
+		<div><?php if ( ! ( function_exists( 'leyas_modo_catalogo' ) && leyas_modo_catalogo() ) ) : ?><h4>Pagamento</h4>
 			<div class="pay"><?php foreach ( array_filter( array_map( 'trim', explode( ',', leyas_mod( 'leyas_pay' ) ) ) ) as $pay ) { echo '<span>' . esc_html( $pay ) . '</span>'; } ?></div>
-			<h4 class="mt">Segurança</h4><div class="pay"><span>Site com SSL</span><span>LGPD</span></div>
+			<?php endif; ?><h4 class="mt">Segurança</h4><div class="pay"><span>Site com SSL</span><span>LGPD</span></div>
 		</div>
 	</div>
 	<div class="legal"><span><?php echo esc_html( leyas_mod( 'leyas_legal' ) ); ?></span><span>Desenvolvido por CONEKTAH | Potencial Bullets</span></div>

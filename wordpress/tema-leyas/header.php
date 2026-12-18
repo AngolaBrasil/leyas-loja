@@ -20,8 +20,16 @@ $wa        = leyas_whatsapp_url( 'Olá! Vim pelo site da Leyas.' );
 <?php wp_body_open(); ?>
 <a class="sr skip" href="#conteudo"><?php esc_html_e( 'Pular para o conteúdo', 'leyas' ); ?></a>
 <div class="top"><div class="wrap">
-	<?php foreach ( array( 'leyas_top_1', 'leyas_top_2', 'leyas_top_3' ) as $k ) : ?>
-		<?php if ( leyas_mod( $k ) ) : ?><span><b>✓</b><?php echo esc_html( leyas_mod( $k ) ); ?></span><?php endif; ?>
+	<?php
+	$leyas_cat_top = function_exists( 'leyas_modo_catalogo' ) && leyas_modo_catalogo();
+	$leyas_troca   = array( 'Compra 100% segura' => 'Orçamento sem compromisso', 'Pix, cartão e boleto' => 'Varejo e atacado' );
+	foreach ( array( 'leyas_top_1', 'leyas_top_2', 'leyas_top_3' ) as $k ) :
+		$frase = (string) leyas_mod( $k );
+		if ( $leyas_cat_top && isset( $leyas_troca[ $frase ] ) ) {
+			$frase = $leyas_troca[ $frase ];
+		}
+		?>
+		<?php if ( $frase ) : ?><span><b>✓</b><?php echo esc_html( $frase ); ?></span><?php endif; ?>
 	<?php endforeach; ?>
 	<?php if ( $wa ) : ?><a href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener"><b>WhatsApp</b>Fale com a gente</a><?php endif; ?>
 </div></div>

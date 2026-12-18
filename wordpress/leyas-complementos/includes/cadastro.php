@@ -95,6 +95,9 @@ function leyas_cad_notice() {
 		$st = sanitize_key( wp_unslash( $_GET['salvo'] ) );
 		echo '<div class="lc-alert lc-alert--ok">' . ( 'publish' === $st ? 'Produto publicado. Já aparece na loja.' : 'Rascunho salvo. Ele só aparece na loja depois de publicado.' ) . '</div>';
 	}
+	if ( isset( $_GET['lc_msg'] ) && 'catalogo' === $_GET['lc_msg'] ) {
+		echo '<div class="lc-alert lc-alert--ok">Modo catálogo ' . ( function_exists( 'leyas_modo_catalogo' ) && leyas_modo_catalogo() ? 'ligado.' : 'desligado.' ) . '</div>';
+	}
 	if ( isset( $_GET['erro'] ) ) {
 		echo '<div class="lc-alert lc-alert--err">' . esc_html( sanitize_text_field( wp_unslash( $_GET['erro'] ) ) ) . '</div>';
 	}
@@ -122,6 +125,7 @@ function leyas_cad_render_list() {
 		</div>
 		<a class="lc-btn lc-btn--main" href="<?php echo esc_url( leyas_cad_url( array( 'novo' => 1 ) ) ); ?>">+ Novo produto</a>
 	</div>
+	<?php if ( function_exists( 'leyas_catalogo_admin_box' ) ) { leyas_catalogo_admin_box(); } ?>
 	<form class="lc-search" method="get">
 		<input type="hidden" name="page" value="<?php echo esc_attr( LEYAS_CAD_SLUG ); ?>">
 		<input type="search" name="busca" value="<?php echo esc_attr( $busca ); ?>" placeholder="Buscar produto pelo nome ou código">

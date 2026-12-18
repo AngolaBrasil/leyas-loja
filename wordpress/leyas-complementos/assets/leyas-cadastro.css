@@ -97,3 +97,9 @@
 .lc-tip{text-transform:none;letter-spacing:0;font-weight:400;margin-top:8px}
 @media(max-width:1100px){.lc-cols{grid-template-columns:1fr}.lc-sticky{position:static}}
 @media(max-width:700px){.lc-photo{grid-template-columns:1fr}.lc-row3,.lc-row4,.lc-tipo{grid-template-columns:1fr 1fr}.lc-head{flex-direction:column;align-items:flex-start}}
+
+/* Modo catálogo */
+.lc-catalogo{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 16px;padding:14px 18px;background:#fff;border:1px solid #dfe7ea;border-left:5px solid #9aa9b0;border-radius:12px}
+.lc-catalogo.is-on{border-left-color:#F58B24;background:#fff8f0}
+.lc-catalogo > div{flex:1 1 320px;display:flex;flex-direction:column;gap:2px}
+.lc-catalogo b{color:#104454}.lc-catalogo span{color:#40545e;font-size:13px}

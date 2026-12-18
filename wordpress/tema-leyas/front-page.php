@@ -12,6 +12,7 @@ $shop     = $wc ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
 $atacado  = get_page_by_path( 'atacado' );
 $atac_url = $atacado ? get_permalink( $atacado ) : '';
 $hero_id  = (int) leyas_mod( 'leyas_hero_image' );
+$catalogo = function_exists( 'leyas_modo_catalogo' ) && leyas_modo_catalogo();
 $cta_url  = leyas_mod( 'leyas_hero_cta_url' ) ? leyas_mod( 'leyas_hero_cta_url' ) : $shop;
 $wa_b2b   = leyas_whatsapp_url( 'Olá! Quero comprar no atacado.' );
 ?>
@@ -28,17 +29,27 @@ $wa_b2b   = leyas_whatsapp_url( 'Olá! Quero comprar no atacado.' );
 		<h1><?php echo esc_html( leyas_mod( 'leyas_hero_title' ) ); ?> <em><?php echo esc_html( leyas_mod( 'leyas_hero_em' ) ); ?></em></h1>
 		<p><?php echo esc_html( leyas_mod( 'leyas_hero_text' ) ); ?></p>
 		<div class="ctas">
-			<a class="btn b-or" href="<?php echo esc_url( $cta_url ); ?>"><?php echo esc_html( leyas_mod( 'leyas_hero_cta' ) ); ?> <?php echo leyas_icon( 'chev', 18 ); // phpcs:ignore ?></a>
+			<a class="btn b-or" href="<?php echo esc_url( $cta_url ); ?>"><?php echo esc_html( ( $catalogo && 'Comprar agora' === leyas_mod( 'leyas_hero_cta' ) ) ? 'Ver produtos' : leyas_mod( 'leyas_hero_cta' ) ); ?> <?php echo leyas_icon( 'chev', 18 ); // phpcs:ignore ?></a>
 			<?php if ( $atac_url ) : ?><a class="btn b-gh" href="<?php echo esc_url( $atac_url ); ?>">Comprar no atacado</a><?php endif; ?>
 		</div>
-		<div class="trust"><span>Pix na hora</span><span>Cartão parcelado</span><span>PAC, SEDEX e transportadoras</span></div>
+		<?php if ( $catalogo ) : ?>
+			<div class="trust"><span>Orçamento rápido</span><span>Atendimento no WhatsApp</span><span>Varejo e atacado</span></div>
+		<?php else : ?>
+			<div class="trust"><span>Pix na hora</span><span>Cartão parcelado</span><span>PAC, SEDEX e transportadoras</span></div>
+		<?php endif; ?>
 	</div>
 </section>
 
 <div class="benef">
+	<?php if ( $catalogo ) : ?>
+	<div><b>Peça seu orçamento</b>Escolha os produtos e as quantidades</div>
+	<div><b>Resposta rápida</b>Preço, frete e prazo para o seu pedido</div>
+	<div><b>Entrega ou retirada</b>Combinada no orçamento</div>
+	<?php else : ?>
 	<div><b>Pagamento via Pix</b>Rápido, prático e seguro</div>
 	<div><b>Cartão de crédito</b>Parcelamento conforme o pagamento</div>
 	<div><b>Diversas opções de frete</b>Correios, transportadoras e retirada</div>
+	<?php endif; ?>
 	<div><b>Atendimento especializado</b>Fale com a gente no WhatsApp</div>
 	<div><b>Compre no atacado</b>Condições para empresas</div>
 </div>
@@ -117,6 +128,7 @@ if ( $wc ) :
 	</div>
 </section>
 
+<?php if ( ! $catalogo ) : ?>
 <section class="sec">
 	<div class="shd"><div><span class="kicker">Entrega</span><h2>Escolha como receber</h2></div></div>
 	<div class="ship">
@@ -128,6 +140,7 @@ if ( $wc ) :
 	</div>
 	<p class="small mt">Preço e prazo de cada opção aparecem ao informar o CEP no produto ou no carrinho.</p>
 </section>
+<?php endif; ?>
 
 <?php if ( shortcode_exists( 'leyas_newsletter' ) ) : ?>
 <section class="sec news">

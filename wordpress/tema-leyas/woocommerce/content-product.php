@@ -18,7 +18,8 @@ $cat    = $cats ? end( $cats ) : null;
 $colors = leyas_product_color_terms( $product );
 ?>
 <li <?php wc_product_class( 'card', $product ); ?>>
-	<?php if ( $product->is_on_sale() ) : ?>
+	<?php $leyas_sem_preco = function_exists( 'leyas_modo_catalogo' ) && leyas_modo_catalogo() && ! leyas_catalogo_mostra_preco(); ?>
+	<?php if ( $product->is_on_sale() && ! $leyas_sem_preco ) : ?>
 		<span class="tag o">Oferta</span>
 	<?php elseif ( $product->is_featured() ) : ?>
 		<span class="tag">Mais vendido</span>
