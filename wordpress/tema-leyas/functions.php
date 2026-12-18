@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LEYAS_THEME_VERSION', '1.0.0' );
+define( 'LEYAS_THEME_VERSION', '1.0.1' );
 
 require_once get_template_directory() . '/inc/helpers.php';
 require_once get_template_directory() . '/inc/customizer.php';
@@ -58,3 +58,17 @@ add_action( 'wp_head', function () {
 		echo '<link rel="icon" href="' . esc_url( get_template_directory_uri() . '/assets/img/leyas-logo.png' ) . '">' . "\n";
 	}
 } );
+
+/*
+ * A página inicial usa sempre o modelo do tema (front-page.php), mesmo que a página
+ * escolhida como inicial tenha sido montada antes com Elementor ou outro construtor.
+ */
+add_filter( 'template_include', function ( $template ) {
+	if ( is_front_page() && ! is_home() && ! isset( $_GET['elementor-preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$front = locate_template( 'front-page.php' );
+		if ( $front ) {
+			return $front;
+		}
+	}
+	return $template;
+}, 9999 );
