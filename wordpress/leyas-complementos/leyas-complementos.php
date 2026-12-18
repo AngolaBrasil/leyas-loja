@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Leyas Complementos
  * Description:       Recursos complementares da loja Leyas Distribuidora: seletor visual de cor e capacidade para produtos variáveis, formulário de orçamento no atacado/contato, cadastro de novidades e botão flutuante de WhatsApp.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            CONEKTAH | Potencial Bullets
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LEYAS_COMP_VERSION', '1.2.0' );
+define( 'LEYAS_COMP_VERSION', '1.2.1' );
 define( 'LEYAS_COMP_URL', plugin_dir_url( __FILE__ ) );
 define( 'LEYAS_COMP_OPT', 'leyas_complementos' );
 
@@ -193,8 +193,8 @@ function leyas_term_natural_order( $term ) {
 	return null;
 }
 
-function leyas_apply_term_order( $term_id, $taxonomy ) {
-	if ( 0 !== strpos( $taxonomy, 'pa_' ) || '' !== get_term_meta( $term_id, 'order', true ) ) {
+function leyas_apply_term_order( $term_id, $taxonomy, $force = false ) {
+	if ( 0 !== strpos( $taxonomy, 'pa_' ) || ( ! $force && '' !== get_term_meta( $term_id, 'order', true ) ) ) {
 		return;
 	}
 	$term = get_term( $term_id, $taxonomy );
@@ -215,10 +215,14 @@ add_action( 'admin_init', function () {
 	}
 	foreach ( wc_get_attribute_taxonomy_names() as $tax ) {
 		$terms = get_terms( array( 'taxonomy' => $tax, 'hide_empty' => false ) );
-		if ( ! is_wp_error( $terms ) ) {
-			foreach ( $terms as $t ) {
-				leyas_apply_term_order( $t->term_id, $tax );
-			}
+		if ( is_wp_error( $terms ) || ! $terms ) {
+			continue;
+		}
+		// Só reordena se a ordem nunca foi definida à mão (todos os termos com o mesmo valor).
+		$orders = array_unique( array_map( function ( $t ) { return (string) get_term_meta( $t->term_id, 'order', true ); }, $terms ) );
+		$force  = count( $orders ) <= 1;
+		foreach ( $terms as $t ) {
+			leyas_apply_term_order( $t->term_id, $tax, $force );
 		}
 	}
 	update_option( 'leyas_term_order_done', LEYAS_COMP_VERSION );
